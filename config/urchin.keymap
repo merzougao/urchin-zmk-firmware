@@ -54,29 +54,29 @@
 
         Symbols {
             // ---------------------------------------------------------
-            // |   &   |   '   |   -   |   "   |   <   |   |   >   |   [   | BSPC  |   ]   |   ^   |
-            // | sCTL  | sALT  | sLSFT | sGUI  |   ;   |   |   :   |   (   | sRSFT |   )   |   \   |
-            // |   *   |   =   | SYM2  |  NUM  |   +   |   | PIPE  |   {   |   _   |   }   |   $   |
+            // |   &   |   '   |   -   |   "   |   <   |   |   >   |   [   |   ]   | BSPC  |   ^   |
+            // | sLSFT | sALT  | sCTL  | sGUI  |   ;   |   |   :   |   (   |   )   |   \   | sRSFT |
+            // |   *   |   =   | SYM2  |  NUM  |   +   |   | PIPE  |   {   |   }   |   _   |   $   |
             //                         |       |       |   |       |       |
 
             bindings = <
-&kp AMPS    &kp SINGLE_QUOTE  &kp MINUS        &kp DOUBLE_QUOTES  &kp LESS_THAN     &kp GREATER_THAN  &kp LEFT_BRACKET      &kp BACKSPACE     &kp RIGHT_BRACKET      &kp CARET
-&skq LCTRL  &skq LEFT_ALT     &skq LEFT_SHIFT  &skq LEFT_GUI      &kp SEMI          &kp COLON         &kp LEFT_PARENTHESIS  &skq RIGHT_SHIFT  &kp RIGHT_PARENTHESIS  &kp BACKSLASH
-&kp ASTRK   &kp EQUAL         &sl 4            &sl 3              &kp PLUS          &kp PIPE          &kp LEFT_BRACE        &kp UNDER         &kp RIGHT_BRACE        &kp DOLLAR
-                                               &trans             &trans            &trans            &trans
+&kp AMPS         &kp SINGLE_QUOTE  &kp MINUS   &kp DOUBLE_QUOTES  &kp LESS_THAN     &kp GREATER_THAN  &kp LEFT_BRACKET      &kp RIGHT_BRACKET      &kp BACKSPACE  &kp CARET
+&skq LEFT_SHIFT  &skq LEFT_ALT     &skq LCTRL  &skq LEFT_GUI      &kp SEMI          &kp COLON         &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp BACKSLASH  &skq RIGHT_SHIFT
+&kp ASTRK        &kp EQUAL         &sl 4      &sl 3              &kp PLUS          &kp PIPE          &kp LEFT_BRACE        &kp RIGHT_BRACE        &kp UNDER      &kp DOLLAR
+                                              &trans             &trans            &trans            &trans
             >;
         };
 
         Nav {
             // ---------------------------------------------------------
             // | VOLDN | VOLUP | BRI- | BRI+ |     |   |      | TAB  | UP   |      |      |
-            // | sCTL  | sALT  | sSFT | sGUI |     |   |      | LFT  | DWN  | RGT  |      |
+            // | sSFT  | sALT  | sCTL | sGUI |     |   |      | LFT  | DWN  | RGT  |      |
             // |       |       | CAPS | LCLK |     |   |      | MLFT | MDN  | MUP  | MRGT |
             //                        |      |     |   | GAME |     |
 
             bindings = <
 &kp C_VOLUME_DOWN  &kp C_VOLUME_UP  &kp C_BRIGHTNESS_DEC           &kp C_BRIGHTNESS_INC  &trans  &trans  &kp TAB         &kp UP_ARROW    &trans        &trans
-&sk LCTRL          &sk LEFT_ALT     &sk LEFT_SHIFT                 &sk LEFT_GUI          &trans  &trans  &kp LEFT_ARROW  &kp DOWN_ARROW  &kp RIGHT     &trans
+&sk LEFT_SHIFT     &sk LEFT_ALT     &sk LCTRL                      &sk LEFT_GUI          &trans  &trans  &kp LEFT_ARROW  &kp DOWN_ARROW  &kp RIGHT     &trans
 &trans             &trans           &caps_word                     &mkp LCLK             &trans  &trans  &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_UP  &mmv MOVE_RIGHT
                                                                    &trans                &trans  &to 5   &trans
             >;
