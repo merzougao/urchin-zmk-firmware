@@ -23,12 +23,10 @@
         };
 
         shift_caps_word: shift_caps_word {
-            compatible = "zmk,behavior-hold-tap";
-            #binding-cells = <2>;
-            bindings = <&kp>, <&caps_word>;
-
-            tapping-term-ms = <200>;
-            flavor = "balanced";
+            compatible = "urchin,behavior-sticky-shift-caps-word";
+            #binding-cells = <1>;
+            bindings = <&caps_word>;
+            release-after-ms = <1000>;
         };
     };
 
@@ -53,6 +51,8 @@
         };
 
         Symbols {
+            // Hold Symbols and tap opposite Shifts to toggle Caps Word immediately.
+            // A single Shift keeps its quick-release sticky behavior.
             // ---------------------------------------------------------
             // |   '   |  TAB  |   -   |   "   |   <   |   |   >   |   [   |   ]   | BSPC  |   &   |
             // | sLSFT | sALT  | sCTL  | sGUI  |   ;   |   |   :   |   (   |   )   |   \   | sRSFT |
@@ -61,7 +61,7 @@
 
             bindings = <
 &kp SINGLE_QUOTE &kp TAB           &kp MINUS   &kp DOUBLE_QUOTES  &kp LESS_THAN     &kp GREATER_THAN  &kp LEFT_BRACKET      &kp RIGHT_BRACKET      &kp BACKSPACE  &kp AMPS
-&skq LEFT_SHIFT  &skq LEFT_ALT     &skq LCTRL  &skq LEFT_GUI      &kp SEMI          &kp COLON         &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp BACKSLASH  &skq RIGHT_SHIFT
+&shift_caps_word LEFT_SHIFT  &skq LEFT_ALT  &skq LCTRL  &skq LEFT_GUI  &kp SEMI  &kp COLON  &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp BACKSLASH  &shift_caps_word RIGHT_SHIFT
 &kp ASTRK        &kp EQUAL         &sl 4      &sl 3              &kp PLUS          &kp PIPE          &kp LEFT_BRACE        &kp RIGHT_BRACE        &kp UNDER      &kp DOLLAR
                                               &trans             &trans            &trans            &trans
             >;

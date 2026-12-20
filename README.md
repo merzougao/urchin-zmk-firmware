@@ -1,5 +1,40 @@
 Firmware for: [Urchin Keyboard](https://github.com/duckyb/urchin)
 
+## Sticky Shift and Caps Word
+
+Hold **Symbols**, tap either Shift (**N** or **I**), then tap the opposite
+Shift to toggle Caps Word. Activation happens on the second press; the Shift
+presses do not have to overlap. Release Symbols before typing letters.
+
+A single Shift still activates immediately, works as a held modifier, or stays
+sticky for 1000 ms after release. Sticky Shift is consumed on the next
+non-modifier key-down, so overlapping following letters are not also shifted.
+Ctrl/Alt/GUI can still be stacked. Re-tapping the same Shift refreshes it.
+
+Caps Word activation clears the participating Shift state, even if the first
+Shift is still held. Digits and punctuation therefore do not inherit a leftover
+sticky Shift. The existing **Nav+M** Caps Word binding is also available.
+
+The behavior is a local ZMK module (`zephyr/module.yml`); the existing GitHub
+Actions workflow includes it automatically. Local firmware builds must pass
+`-DZMK_EXTRA_MODULES=<this-repository>` alongside
+`-DZMK_CONFIG=<this-repository>/config`.
+
+### Native behavior checks
+
+The tests compile and run ZMK v0.3.0's native simulator, then check its HID
+events for sticky/held Shift, both activation orders, release order, expiry,
+modifier stacking, layer exit, and unshifted digits after activation.
+With ZMK's matching Zephyr and LVGL checkouts and its native build dependencies:
+
+```sh
+python tests/shift-caps-word/run.py \
+  --zmk /path/to/workspace/zmk \
+  --zephyr /path/to/workspace/zephyr \
+  --extra-module /path/to/workspace/modules/lib/gui/lvgl \
+  --build-dir /tmp/opencode/urchin-shift-tests
+```
+
 ## Getting started
 
 **Are you trying to make your own ZMK firmware?**  
