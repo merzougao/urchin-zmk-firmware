@@ -7,6 +7,7 @@
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/keys.h>
+#include <dt-bindings/zmk/modifiers.h>
 #include <dt-bindings/zmk/pointing.h>
 
 &caps_word { continue-list = <UNDERSCORE BACKSPACE DELETE MINUS>; };
@@ -22,11 +23,18 @@
             ignore-modifiers;
         };
 
-        shift_caps_word: shift_caps_word {
-            compatible = "urchin,behavior-sticky-shift-caps-word";
-            #binding-cells = <1>;
-            bindings = <&caps_word>;
-            release-after-ms = <1000>;
+        lshift_caps_word: lshift_caps_word {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&skq LEFT_SHIFT>, <&caps_word>;
+            mods = <(MOD_RSFT)>;
+        };
+
+        rshift_caps_word: rshift_caps_word {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&skq RIGHT_SHIFT>, <&caps_word>;
+            mods = <(MOD_LSFT)>;
         };
     };
 
@@ -53,6 +61,7 @@
         Symbols {
             // Hold Symbols and tap opposite Shifts to toggle Caps Word immediately.
             // A single Shift keeps its quick-release sticky behavior.
+            // Release the keys, then type a letter to consume the first sticky Shift.
             // ---------------------------------------------------------
             // |   '   |  TAB  |   -   |   "   |   <   |   |   >   |   [   |   ]   | BSPC  |   &   |
             // | sLSFT | sALT  | sCTL  | sGUI  |   ;   |   |   :   |   (   |   )   |   \   | sRSFT |
@@ -61,7 +70,7 @@
 
             bindings = <
 &kp SINGLE_QUOTE &kp TAB           &kp MINUS   &kp DOUBLE_QUOTES  &kp LESS_THAN     &kp GREATER_THAN  &kp LEFT_BRACKET      &kp RIGHT_BRACKET      &kp BACKSPACE  &kp AMPS
-&shift_caps_word LEFT_SHIFT  &skq LEFT_ALT  &skq LCTRL  &skq LEFT_GUI  &kp SEMI  &kp COLON  &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp BACKSLASH  &shift_caps_word RIGHT_SHIFT
+&lshift_caps_word &skq LEFT_ALT     &skq LCTRL  &skq LEFT_GUI      &kp SEMI          &kp COLON         &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp BACKSLASH  &rshift_caps_word
 &kp ASTRK        &kp EQUAL         &sl 4      &sl 3              &kp PLUS          &kp PIPE          &kp LEFT_BRACE        &kp RIGHT_BRACE        &kp UNDER      &kp DOLLAR
                                               &trans             &trans            &trans            &trans
             >;
